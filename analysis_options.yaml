@@ -2,8 +2,46 @@ include: package:flutter_lints/flutter.yaml
 
 linter:
   rules:
+    # Error Rules
+    always_use_package_imports: true
+    avoid_dynamic_calls: true
+    avoid_empty_else: true
+    avoid_relative_lib_imports: true
+    empty_statements: true
+    unnecessary_statements: true
+    # Style Rules
+    always_declare_return_types: true
+    always_put_required_named_parameters_first: false
+    always_put_control_body_on_new_line: true
+    always_require_non_null_named_parameters: true
     always_specify_types: false
-    sort_constructors_first: true
+    sort_constructors_first: false
+    annotate_overrides: true
+    avoid_bool_literals_in_conditional_expressions: true
+    empty_catches: true
+    file_names: true
+    library_names: true
+    library_prefixes: true
+    lines_longer_than_80_chars: false
+    missing_whitespace_between_adjacent_strings: true
+    prefer_null_aware_method_calls: true
+    prefer_null_aware_operators: true
+    prefer_single_quotes: true
+    unnecessary_await_in_return: true
+    unnecessary_const: true
+    unnecessary_final: true
+    unnecessary_late: true
+    unnecessary_new: true
+    unnecessary_null_aware_assignments: true
+    unnecessary_null_in_if_null_operators: true
+    unnecessary_overrides: true
+    unnecessary_parenthesis: true
+    unnecessary_string_interpolations: true
+    unnecessary_this: true
+    use_full_hex_values_for_flutter_colors: true
+    # Pub Rules
+    package_names: true
+    secure_pubspec_urls: true
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
