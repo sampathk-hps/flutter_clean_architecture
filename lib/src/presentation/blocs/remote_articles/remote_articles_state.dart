@@ -22,9 +22,6 @@ abstract class RemoteArticlesState extends Equatable {
 
 class RemoteArticlesLoading extends RemoteArticlesState {
   const RemoteArticlesLoading();
-
-  @override
-  List<Object?> get props => [articles, noMoreData, error];
 }
 
 class RemoteArticlesDone extends RemoteArticlesState {

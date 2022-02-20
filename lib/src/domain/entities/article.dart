@@ -25,19 +25,17 @@ class Article extends Equatable {
   });
 
   @override
-  List<Object?> get props {
-    return [
-      id,
-      source,
-      author,
-      title,
-      description,
-      url,
-      urlToImage,
-      publishedAt,
-      content,
-    ];
-  }
+  List<Object?> get props => [
+        id,
+        source,
+        author,
+        title,
+        description,
+        url,
+        urlToImage,
+        publishedAt,
+        content,
+      ];
 
   @override
   bool get stringify => true;

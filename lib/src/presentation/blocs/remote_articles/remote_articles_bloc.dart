@@ -26,8 +26,6 @@ class RemoteArticlesBloc
     // });
     on<RemoteArticlesEvent>(_getBreakingNewsArticle);
   }
-  // RemoteArticlesBloc(this._getArticlesUseCase)
-  //     : super(const RemoteArticlesLoading());
 
   final List<Article> _articles = [];
   int _page = 1;
@@ -49,7 +47,7 @@ class RemoteArticlesBloc
       _articles.addAll(articles);
       _page++;
 
-      emit(RemoteArticlesDone(_articles, noMoreData: noMoreData));
+      emit(RemoteArticlesDone(List.of(_articles), noMoreData: noMoreData));
     }
     if (dataState is DataFailed) {
       emit(RemoteArticlesError(dataState.error!));
