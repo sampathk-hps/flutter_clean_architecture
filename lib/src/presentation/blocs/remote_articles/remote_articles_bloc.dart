@@ -18,7 +18,7 @@ class RemoteArticlesBloc
 
   RemoteArticlesBloc(this._getArticlesUseCase)
       : super(const RemoteArticlesLoading()) {
-    on<RemoteArticlesEvent>(_getBreakingNewsArticle);
+    on<GetArticles>(_getBreakingNewsArticle);
   }
 
   final List<Article> _articles = [];
@@ -47,35 +47,4 @@ class RemoteArticlesBloc
       emit(RemoteArticlesError(dataState.error!));
     }
   }
-
-  // @override
-  // Stream<RemoteArticlesState> mapEventToState(RemoteArticlesEvent event) async* {
-  //   if (event is GetArticles) yield* _getBreakingNewsArticle(event);
-  // }
-
-  // Stream<RemoteArticlesState> _getBreakingNewsArticle(
-  //   RemoteArticlesEvent event,
-  // ) async* {
-  //   log('runBlocProcess');
-  //   yield* runBlocProcess(() async* {
-  //     log('running _getBreakingNewsArticle');
-  //     var dataState =
-  //         await _getArticlesUseCase(params: ArticlesRequestParams(page: _page));
-  //     log('dataState: $dataState');
-  //
-  //     if (dataState is DataSuccess && dataState.data!.isNotEmpty) {
-  //       var articles = dataState.data;
-  //       var noMoreData = articles!.length < _pageSize;
-  //       _articles.addAll(articles);
-  //       _page++;
-  //
-  //       yield RemoteArticlesDone(_articles, noMoreData: noMoreData);
-  //       // emit(RemoteArticlesDone(_articles, noMoreData: noMoreData));
-  //     }
-  //     if (dataState is DataFailed) {
-  //       yield RemoteArticlesError(dataState.error!);
-  //       // emit(RemoteArticlesError(dataState.error!));
-  //     }
-  //   });
-  // }
 }
