@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_clean_architecture/src/domain/entities/article.dart';
 import 'package:flutter_clean_architecture/src/presentation/blocs/remote_articles/remote_articles_bloc.dart';
+import 'package:flutter_clean_architecture/src/presentation/views/article_details/article_details_view.dart';
 import 'package:flutter_clean_architecture/src/presentation/widgets/article_widget.dart';
 import 'package:ionicons/ionicons.dart';
 
@@ -79,6 +80,7 @@ class BreakingNewsBody extends StatelessWidget {
   }
 
   void _onArticlePressed(BuildContext context, Article article) {
-    Navigator.pushNamed(context, '/ArticleDetailsView', arguments: article);
+    Navigator.pushNamed(context, ArticleDetailsView.routeName,
+        arguments: article);
   }
 }

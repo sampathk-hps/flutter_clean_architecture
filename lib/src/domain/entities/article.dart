@@ -1,8 +1,13 @@
 import 'package:equatable/equatable.dart';
+import 'package:floor/floor.dart';
+import 'package:flutter_clean_architecture/src/core/utils/constants.dart';
 import 'package:flutter_clean_architecture/src/domain/entities/source.dart';
 
+@Entity(tableName: kArticlesTableName)
 class Article extends Equatable {
+  @PrimaryKey(autoGenerate: true)
   final int? id;
+
   final Source source;
   final String? author;
   final String title;

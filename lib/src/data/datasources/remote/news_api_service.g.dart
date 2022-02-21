@@ -6,8 +6,6 @@ part of 'news_api_service.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps
-
 class _NewsApiService implements NewsApiService {
   _NewsApiService(this._dio, {this.baseUrl}) {
     baseUrl ??= 'https://newsapi.org/v2';

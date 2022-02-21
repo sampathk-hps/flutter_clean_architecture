@@ -18,12 +18,6 @@ class RemoteArticlesBloc
 
   RemoteArticlesBloc(this._getArticlesUseCase)
       : super(const RemoteArticlesLoading()) {
-    // on<RemoteArticlesEvent>((event, emit) {
-    //   log('remote art bloc');
-    //   // if (event is GetArticles) {
-    //   _getBreakingNewsArticle(event, emit);
-    //   // }
-    // });
     on<RemoteArticlesEvent>(_getBreakingNewsArticle);
   }
 

@@ -5,6 +5,7 @@ import 'package:flutter_clean_architecture/src/config/themes/app_theme.dart';
 import 'package:flutter_clean_architecture/src/core/utils/constants.dart';
 import 'package:flutter_clean_architecture/src/injector.dart';
 import 'package:flutter_clean_architecture/src/presentation/blocs/remote_articles/remote_articles_bloc.dart';
+import 'package:flutter_clean_architecture/src/presentation/views/breaking_news/breaking_news_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +25,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: kMaterialAppTitle,
         theme: AppTheme.light,
+        initialRoute: BreakingNewsView.routeName,
         onGenerateRoute: AppRoutes.onGenerateRoutes,
       ),
     );
