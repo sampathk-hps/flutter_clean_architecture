@@ -18,23 +18,41 @@ class LocalArticlesBloc extends Bloc<LocalArticlesEvent, LocalArticlesState> {
     this._saveArticleUseCase,
     this._removeArticleUseCase,
   ) : super(const LocalArticlesLoading()) {
-    on<LocalArticlesEvent>((event, emit) async {
-      if (event is GetAllSavedArticles) {
-        emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
-      }
-      if (event is RemoveArticle) {
-        if (event.article != null) {
-          await _removeArticleUseCase(params: event.article!);
-        }
-        emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
-      }
-      if (event is SaveArticle) {
-        if (event.article != null) {
-          await _saveArticleUseCase(params: event.article!);
-        }
-        emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
-      }
+    on<GetAllSavedArticles>((event, emit) async {
+      emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
     });
+
+    on<RemoveArticle>((event, emit) async {
+      if (event.article != null) {
+        await _removeArticleUseCase(params: event.article!);
+      }
+      emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
+    });
+
+    on<SaveArticle>((event, emit) async {
+      if (event.article != null) {
+        await _saveArticleUseCase(params: event.article!);
+      }
+      emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
+    });
+
+    // on<LocalArticlesEvent>((event, emit) async {
+    //   if (event is GetAllSavedArticles) {
+    //     emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
+    //   }
+    //   if (event is RemoveArticle) {
+    //     if (event.article != null) {
+    //       await _removeArticleUseCase(params: event.article!);
+    //     }
+    //     emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
+    //   }
+    //   if (event is SaveArticle) {
+    //     if (event.article != null) {
+    //       await _saveArticleUseCase(params: event.article!);
+    //     }
+    //     emit(LocalArticlesDone(List.of(await _getAllSavedArticles())));
+    //   }
+    // });
   }
 
   Future<List<Article>> _getAllSavedArticles() async {
